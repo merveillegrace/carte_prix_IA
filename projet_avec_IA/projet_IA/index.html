@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+     <title>Cartes de Prix Reutilisables</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    /* Conteneur flexible pour aligner plusieurs cartes */
+    #pricing-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .pricing {
+      width: 100%;
+      max-width: 300px;
+      background-color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+    }
+
+    .pricing:hover {
+      transform: translateY(-4px);
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 0 0 10px 0;
+      color: #1a1a1a;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 600;
+      color: #16a34a;
+      margin: 0 0 16px 0;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 20px 0;
+      flex-grow: 1;
+    }
+
+    .features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      color: #4b5563;
+    }
+
+    .features li:last-child {
+      border-bottom: none;
+    }
+
+    .btn {
+      background-color: #2563eb;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 500;
+      width: 100%;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+     <!-- Conteneur ou les cartes seront injectes -->
+  <div id="pricing-container"></div>
+
+  <script>
+    /**
+     * Composant reutilisable Card
+     * @param {string} titre - Le nom du forfait
+     * @param {string} prix - Le tarif affiche
+     * @param {string[]} fonctionnalites - La liste des avantages
+     * @returns {HTMLElement} L'element DOM de la carte
+     */
+    function Card(titre, prix, fonctionnalites) {
+      const card = document.createElement('div');
+      card.className = 'pricing';
+
+      // Generation dynamique de la liste des fonctionnalites
+      const featuresHTML = fonctionnalites
+        .map(item => `<li>${item}</li>`)
+        .join('');
+
+      card.innerHTML = `
+        <div>
+          <h2 class="title">${titre}</h2>
+          <p class="price">${prix}</p>
+          <ul class="features">
+            ${featuresHTML}
+          </ul>
+        </div>
+        <button class="btn">Demarrer l'essai</button>
+      `;
+
+      // Rendre le bouton interactif
+      const button = card.querySelector('.btn');
+      button.addEventListener('click', () => {
+        alert(`Vous avez selectionne le ${titre} (${prix}) !`);
+      });
+
+      return card;
+    }
+
+    // --- Test du composant avec 3 offres differentes ---
+    const container = document.getElementById('pricing-container');
+
+    const offres = [
+      {
+        titre: "Forfait de base",
+        prix: "9,99 $/mois",
+        fonctionnalites: [
+          "1 Go de stockage",
+          "Assistance de base",
+          "Toutes les fonctionnalites principales"
+        ]
+      },
+      {
+        titre: "Forfait Pro",
+        prix: "19,99 $/mois",
+        fonctionnalites: [
+          "50 Go de stockage",
+          "Assistance prioritaire 24/7",
+          "Analyses avances",
+          "Acces API complet"
+        ]
+      },
+      {
+        titre: "Forfait Entreprise",
+        prix: "49,99 $/mois",
+        fonctionnalites: [
+          "Stockage illimite",
+          "Gestionnaire de compte dedie",
+          "Securite renforce (SSO)",
+          "Formation sur mesure"
+        ]
+      }
+    ];
+
+    // Affichage des cartes sur la page
+    offres.forEach(offre => {
+      const carteElement = Card(offre.titre, offre.prix, offre.fonctionnalites);
+      container.appendChild(carteElement);
+    });
+  </script>
+    
+</body>
+</html>s
